@@ -1,0 +1,23 @@
+# InvisiCue
+
+> InvisiCue is a private presenter overlay for macOS and Windows. When you share your screen in Zoom, Microsoft Teams or Google Meet, it shows your speaker notes, talking points and AI answers from your own documents in a panel that is excluded from screen capture, so only you can see it.
+
+InvisiCue is built for sales, engineering and internal meetings. It has no stealth mode, offers an optional disclosure message, does not store audio by default, and prohibits use in job interviews and exams. It launches on Product Hunt on December 22, 2026 and is currently in pre-launch with a waitlist.
+
+## Product
+- [Home](https://invisicue.com/): features, how it works, use cases, comparison, pricing and FAQ
+- [Pricing](https://invisicue.com/pricing): Free, Pro ($19/month) and Team ($29/user/month)
+- [Download](https://invisicue.com/download): macOS 13+ and Windows 10/11 system requirements and setup
+- [Security & privacy](https://invisicue.com/security)
+
+## Blog
+- [How to keep your speaker notes private when you share your whole screen](https://invisicue.com/blog/hide-speaker-notes-when-sharing-screen)
+- [How to answer tough questions on sales calls without losing the room](https://invisicue.com/blog/answer-tough-questions-on-sales-calls)
+- [Why InvisiCue has no stealth mode](https://invisicue.com/blog/why-invisicue-has-no-stealth-mode)
+
+## Company and legal
+- [About](https://invisicue.com/about)
+- [Contact](https://invisicue.com/contact)
+- [Privacy Policy](https://invisicue.com/privacy-policy)
+- [Terms of Service](https://invisicue.com/terms)
+- [Acceptable Use Policy](https://invisicue.com/acceptable-use)

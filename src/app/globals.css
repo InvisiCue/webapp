@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cue: #6b5bff;
+  --color-cue-dark: #5545e8;
+  --color-cue-light: #a99fff;
+  --color-lavender: #e9e6ff;
+  --color-mist: #f4f2ff;
+  --color-ink: #12131a;
+  --color-ink-2: #1f2130;
+  --color-slate: #5a5e70;
+  --color-grey: #8a8fa3;
+  --color-success: #12a06b;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-ink antialiased;
+}
+
+.prose-legal h2 {
+  @apply mt-10 mb-3 text-xl font-semibold tracking-tight text-ink;
+}
+.prose-legal h3 {
+  @apply mt-6 mb-2 font-semibold text-ink;
+}
+.prose-legal p {
+  @apply my-3 leading-7 text-slate;
+}
+.prose-legal ul {
+  @apply my-3 list-disc space-y-1.5 pl-6 text-slate;
+}
+.prose-legal li {
+  @apply leading-7;
+}
+.prose-legal a {
+  @apply font-medium text-cue underline underline-offset-2;
+}
+.prose-legal strong {
+  @apply font-semibold text-ink;
+}
