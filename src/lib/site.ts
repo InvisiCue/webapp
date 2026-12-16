@@ -93,6 +93,6 @@ export const faqs = [
   },
   {
     q: "How much does it cost?",
-    a: "There will be a free plan for private speaker notes. Pro adds live AI answers, document uploads and call summaries. See the pricing page for details.",
+    a: "The Free plan includes the private overlay, speaker notes and 10 AI answers a month. Pro is $19 a month ($15 a month billed yearly) and adds live listening, 1,000 AI answers, answers from your docs, summaries and follow-up emails. Teams and enterprises can contact us for custom pricing.",
   },
 ];

@@ -6,7 +6,7 @@ InvisiCue is built for sales, engineering and internal meetings. It has no steal
 
 ## Product
 - [Home](https://invisicue.com/): features, how it works, use cases, comparison, pricing and FAQ
-- [Pricing](https://invisicue.com/pricing): Free, Pro ($19/month) and Team ($29/user/month)
+- [Pricing](https://invisicue.com/pricing): Free (10 AI answers/month), Pro ($19/month or $15/month billed yearly), Team & Enterprise (contact us)
 - [Download](https://invisicue.com/download): macOS 13+ and Windows 10/11 system requirements and setup
 - [Security & privacy](https://invisicue.com/security)
 

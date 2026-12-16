@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { EARLY_ACCESS_FORM } from "@/lib/site";
+import { IS_LIVE } from "@/lib/config";
 
 export const plans = [
   {
@@ -9,41 +10,45 @@ export const plans = [
     blurb: "Private speaker notes for anyone who presents.",
     features: [
       "Private overlay hidden from screen share",
-      "Speaker notes and talking points",
+      "Speaker notes with next/previous hotkeys",
       "Share check: preview what they see",
-      "5 AI answers per month to try it",
+      "10 AI answers per month to try it",
     ],
-    cta: "Join the waitlist",
+    cta: IS_LIVE ? "Get started free" : "Join the waitlist",
+    href: IS_LIVE ? "/login?next=/account" : EARLY_ACCESS_FORM,
     highlight: false,
   },
   {
     name: "Pro",
     price: "$19",
-    period: "per month, billed monthly",
+    period: "per month, or $15/month billed yearly",
     blurb: "For sales, solutions and founders on calls every day.",
     features: [
       "Everything in Free",
-      "Unlimited live AI answers with sources",
-      "Upload docs: pricing, specs, FAQs (2 GB)",
-      "Missed-point nudges",
+      "Live listening and transcript (30 hours/month)",
+      "1,000 AI answers per month, with sources",
+      "Answers from your own docs (PDF, Word, text)",
+      "Auto-answer questions as they're asked",
       "Call summaries and follow-up email drafts",
     ],
-    cta: "Join the waitlist",
+    cta: IS_LIVE ? "Upgrade to Pro" : "Join the waitlist",
+    href: IS_LIVE ? "/login?next=/account%23upgrade" : EARLY_ACCESS_FORM,
     highlight: true,
   },
   {
-    name: "Team",
-    price: "$29",
-    period: "per user / month, billed yearly",
-    blurb: "Shared knowledge so every rep gives the same right answer.",
+    name: "Team & Enterprise",
+    price: "Custom",
+    period: "volume pricing",
+    blurb: "For sales and solutions teams that want the same right answer from every rep.",
     features: [
       "Everything in Pro",
       "Shared team knowledge base",
       "Admin controls and disclosure defaults",
-      "SSO (SAML) and usage reports",
+      "SSO, invoicing and security review",
       "Priority support",
     ],
-    cta: "Talk to us",
+    cta: "Contact us",
+    href: "/contact",
     highlight: false,
   },
 ];
@@ -76,7 +81,7 @@ export function Pricing() {
             ))}
           </ul>
           <Link
-            href={p.name === "Team" ? "/contact" : EARLY_ACCESS_FORM}
+            href={p.href}
             className={`mt-8 rounded-full px-5 py-3 text-center text-sm font-semibold transition ${
               p.highlight ? "bg-cue text-white hover:bg-cue-dark" : "bg-mist text-ink hover:bg-lavender"
             }`}

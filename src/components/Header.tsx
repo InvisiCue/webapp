@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { EARLY_ACCESS_FORM, nav } from "@/lib/site";
+import { IS_LIVE } from "@/lib/config";
 
 export function Header() {
   return (
@@ -14,12 +15,23 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <a
-          href={EARLY_ACCESS_FORM}
-          className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white transition hover:bg-cue"
-        >
-          Join the waitlist
-        </a>
+        {IS_LIVE ? (
+          <div className="flex items-center gap-4">
+            <Link href="/account" className="text-sm font-medium text-slate hover:text-ink">
+              Sign in
+            </Link>
+            <Link href="/login" className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white transition hover:bg-cue">
+              Get started
+            </Link>
+          </div>
+        ) : (
+          <a
+            href={EARLY_ACCESS_FORM}
+            className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white transition hover:bg-cue"
+          >
+            Join the waitlist
+          </a>
+        )}
       </div>
       <nav aria-label="Main mobile" className="flex gap-5 overflow-x-auto border-t border-black/5 px-5 py-2 text-sm text-slate md:hidden">
         {nav.map((item) => (

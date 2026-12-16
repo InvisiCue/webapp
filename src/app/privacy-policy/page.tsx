@@ -62,7 +62,7 @@ export default function PrivacyPolicy() {
 
       <h2>4. How we share information</h2>
       <ul>
-        <li><strong>Service providers</strong> that process data on our behalf under contract: cloud hosting, speech-to-text and AI model providers (configured not to train on or retain your data beyond processing), email delivery, payments, analytics and customer support tools.</li>
+        <li><strong>Service providers</strong> that process data on our behalf under contract: cloud hosting, speech-to-text and AI model providers (configured not to train on or retain your data beyond processing), email delivery, payments, analytics and customer support tools. Today these are Vercel (hosting), Supabase (accounts and database), Stripe (payments), AssemblyAI (speech-to-text), Google Gemini or Anthropic (AI answers) and Resend (sign-in emails).</li>
         <li><strong>Your team:</strong> on Team plans, admins can see shared knowledge bases, usage and settings for their workspace.</li>
         <li><strong>Legal and safety:</strong> when required by law or to protect the rights, safety and property of our users, the public or InvisiCue.</li>
         <li><strong>Business transfers:</strong> as part of a merger, acquisition or sale of assets, with notice to you.</li>

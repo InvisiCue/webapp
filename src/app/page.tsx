@@ -68,7 +68,7 @@ export default function Home() {
     operatingSystem: "macOS 13+, Windows 10, Windows 11",
     image: `${site.url}/images/overlay-what-you-see.webp`,
     publisher: { "@id": `${site.url}/#organization` },
-    offers: plans.map((p) => ({
+    offers: plans.filter((p) => p.price.startsWith("$")).map((p) => ({
       "@type": "Offer",
       name: p.name,
       price: p.price.replace("$", ""),
@@ -95,10 +95,13 @@ export default function Home() {
             href={site.productHuntUrl}
             target="_blank"
             rel="noopener"
-            className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-slate ring-1 ring-black/10 hover:text-ink"
+            className="group inline-flex items-center gap-3 rounded-full bg-white py-2 pl-2 pr-5 text-base font-semibold text-ink shadow-sm ring-1 ring-black/10 transition hover:shadow-md hover:ring-[#FF6154]/40 md:text-lg"
           >
-            <span className="size-2 rounded-full bg-[#FF6154]" aria-hidden />
-            Launching on Product Hunt · Dec 22
+            <span className="rounded-full bg-[#FF6154] px-3 py-1 text-sm font-bold text-white md:text-base">Dec 22</span>
+            Launching on Product Hunt
+            <span className="text-[#FF6154] transition group-hover:translate-x-0.5" aria-hidden>
+              →
+            </span>
           </a>
           <h1 className="mt-6 max-w-3xl text-5xl font-bold tracking-tight text-balance md:text-7xl">
             Speaker notes your <span className="text-cue">audience can&apos;t see.</span>

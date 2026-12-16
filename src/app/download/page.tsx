@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { WaitlistForm } from "@/components/WaitlistForm";
+import { DOWNLOADS, IS_LIVE } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Download InvisiCue for Mac and Windows",
@@ -13,13 +14,21 @@ export const metadata: Metadata = {
 const platforms = [
   {
     os: "macOS",
+    key: "mac" as const,
     status: "Early access",
-    req: ["macOS 13 Ventura or later", "Apple silicon (M1 or newer) or Intel", "8 GB RAM recommended", "Microphone and system audio permission for live answers"],
+    req: ["macOS 13 Ventura or later", "Apple silicon (M1 or newer) or Intel", "8 GB RAM recommended", "Microphone and system audio permission for live answers (system audio needs macOS 14.2+)"],
   },
   {
     os: "Windows",
+    key: "windows" as const,
     status: "Early access",
     req: ["Windows 10 version 2004 or later, or Windows 11", "64-bit (x64 or ARM64)", "8 GB RAM recommended", "Microphone access for live answers"],
+  },
+  {
+    os: "Linux",
+    key: "linux" as const,
+    status: "Beta",
+    req: ["Ubuntu 22.04+ or similar (AppImage, .deb)", "64-bit (x64)", "Linux can't hide windows from screen share: share a single window instead", "Microphone access for live answers"],
   },
 ];
 
@@ -43,7 +52,7 @@ export default function DownloadPage() {
           <WaitlistForm source="download" />
         </div>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
           {platforms.map((p) => (
             <article key={p.os} className="rounded-3xl p-7 ring-1 ring-black/10">
               <div className="flex items-center justify-between">
@@ -56,12 +65,18 @@ export default function DownloadPage() {
                   <li key={r} className="flex gap-2.5"><span className="text-cue" aria-hidden>•</span>{r}</li>
                 ))}
               </ul>
-              <button
-                disabled
-                className="mt-7 w-full cursor-not-allowed rounded-full bg-mist px-5 py-3 text-sm font-semibold text-grey"
-              >
-                Download available Dec 22
-              </button>
+              {IS_LIVE && DOWNLOADS[p.key] ? (
+                <a
+                  href={DOWNLOADS[p.key]}
+                  className="mt-7 block w-full rounded-full bg-cue px-5 py-3 text-center text-sm font-semibold text-white hover:bg-cue-dark"
+                >
+                  Download for {p.os}
+                </a>
+              ) : (
+                <button disabled className="mt-7 w-full cursor-not-allowed rounded-full bg-mist px-5 py-3 text-sm font-semibold text-grey">
+                  Download available Dec 22
+                </button>
+              )}
             </article>
           ))}
         </div>

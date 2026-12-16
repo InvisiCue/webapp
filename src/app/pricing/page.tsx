@@ -6,7 +6,7 @@ import { Faq } from "@/components/Faq";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "InvisiCue pricing: Free private speaker notes, Pro at $19/month for live AI answers from your docs, and Team at $29/user/month with a shared knowledge base and SSO.",
+    "InvisiCue pricing: Free private speaker notes with 10 AI answers a month, Pro at $19/month ($15/month billed yearly) for live listening and AI answers from your docs, and custom Team & Enterprise plans.",
   alternates: { canonical: "/pricing" },
 };
 
