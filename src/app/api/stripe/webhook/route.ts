@@ -2,9 +2,10 @@ import type Stripe from "stripe";
 import { getStripe } from "@/lib/stripe";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { isActiveSubscription } from "@/lib/plans";
+import { sha256Hex } from "@/lib/crypto";
 
 /**
- * POST /api/stripe/webhook — the only place a user's plan changes.
+ * POST /api/stripe/webhook — the only place a user's plan changes or a free session is unlocked.
  * Verifies Stripe's signature, ignores duplicate events, and always re-reads the subscription from Stripe
  * so out-of-order events can't leave a wrong plan.
  */
@@ -35,6 +36,8 @@ export async function POST(req: Request) {
         const session = event.data.object;
         if (session.mode === "subscription" && session.subscription) {
           await syncSubscription(stripe, String(session.subscription), session.client_reference_id);
+        } else if (session.mode === "setup" && session.setup_intent && session.client_reference_id) {
+          await unlockTrial(stripe, String(session.setup_intent), session.client_reference_id);
         }
         break;
       }
@@ -56,6 +59,21 @@ export async function POST(req: Request) {
   }
 
   return Response.json({ received: true });
+}
+
+/** The user saved a card ($0). Makes it their default card and unlocks one free session per card. */
+async function unlockTrial(stripe: Stripe, setupIntentId: string, userId: string) {
+  const intent = await stripe.setupIntents.retrieve(setupIntentId, { expand: ["payment_method"] });
+  const pm = intent.payment_method;
+  if (intent.status !== "succeeded" || !pm || typeof pm === "string" || !pm.card?.fingerprint) return;
+  if (intent.customer) {
+    const customer = typeof intent.customer === "string" ? intent.customer : intent.customer.id;
+    await stripe.customers.update(customer, { invoice_settings: { default_payment_method: pm.id } });
+    // Lets Checkout offer this card again if they choose Pro.
+    await stripe.paymentMethods.update(pm.id, { allow_redisplay: "always" });
+  }
+  const { error } = await supabaseAdmin().rpc("grant_trial", { p_user: userId, p_card_hash: sha256Hex(pm.card.fingerprint) });
+  if (error) throw error;
 }
 
 async function syncSubscription(stripe: Stripe, subscriptionId: string, userIdHint: string | null) {

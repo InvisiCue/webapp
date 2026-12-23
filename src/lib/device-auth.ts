@@ -1,13 +1,16 @@
 import "server-only";
 import { supabaseAdmin } from "./supabase/admin";
 import { sha256Hex } from "./crypto";
-import { isActiveSubscription, type PlanId } from "./plans";
+import { accessFor, inWrapUp, planFor, type Access, type PlanId } from "./plans";
 
 export type DeviceUser = {
   userId: string;
   tokenId: string;
   email: string | null;
   plan: PlanId;
+  access: Access;
+  wrapUp: boolean;
+  trialEndsAt: string | null;
   subscriptionStatus: string | null;
   currentPeriodEnd: string | null;
 };
@@ -31,22 +34,31 @@ export async function authenticateDevice(req: Request): Promise<DeviceUser | nul
 
   const { data: profile } = await db
     .from("profiles")
-    .select("email, plan, subscription_status, current_period_end")
+    .select("email, plan, subscription_status, current_period_end, trial_card_at, trial_card_reused, trial_started_at, trial_ends_at")
     .eq("id", token.user_id)
     .maybeSingle();
   if (!profile) return null;
 
   // Touch last_used_at at most every 10 minutes to save writes.
   if (!token.last_used_at || Date.now() - new Date(token.last_used_at).getTime() > 10 * 60_000) {
-    await db.from("device_tokens").update({ last_used_at: new Date().toISOString() }).eq("id", token.id);
+    const version = req.headers.get("x-invisicue-version") || "";
+    const used = { last_used_at: new Date().toISOString() };
+    const { error } = await db
+      .from("device_tokens")
+      .update(/^\d+\.\d+\.\d+$/.test(version) ? { ...used, app_version: version } : used)
+      .eq("id", token.id);
+    if (error) await db.from("device_tokens").update(used).eq("id", token.id); // before migration 0002
   }
 
-  const plan: PlanId = profile.plan === "pro" && isActiveSubscription(profile.subscription_status) ? "pro" : "free";
+  const access = accessFor(profile);
   return {
     userId: token.user_id,
     tokenId: token.id,
     email: profile.email,
-    plan,
+    plan: planFor(access),
+    access,
+    wrapUp: inWrapUp(profile),
+    trialEndsAt: profile.trial_ends_at,
     subscriptionStatus: profile.subscription_status,
     currentPeriodEnd: profile.current_period_end,
   };

@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
-import { posts } from "@/lib/posts";
+import { publishedPosts } from "@/lib/blog";
 import { site } from "@/lib/site";
 
-const UPDATED = "2026-12-13";
+/** Bump when the main pages change. */
+const UPDATED = "2026-12-23";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await publishedPosts();
   const pages: [string, number, MetadataRoute.Sitemap[number]["changeFrequency"]][] = [
     ["", 1, "weekly"],
     ["/download", 0.9, "weekly"],
@@ -27,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...posts.map((p) => ({
       url: `${site.url}/blog/${p.slug}`,
-      lastModified: p.date,
+      lastModified: p.updated ?? p.date,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),

@@ -25,14 +25,14 @@ export default function PrivacyPolicy() {
       <ul>
         <li><strong>Waitlist and account data:</strong> email address, name, company and password or sign-in provider details.</li>
         <li><strong>Content you add:</strong> speaker notes, talking points and documents you upload (for example pricing sheets, specs and FAQs).</li>
-        <li><strong>Billing data:</strong> handled by our payment processor. We receive the last four digits of your card, billing country and plan, never your full card number.</li>
+        <li><strong>Billing data:</strong> handled by our payment processor. We receive the last four digits of your card, billing country and plan, never your full card number. To limit free sessions to one per card, we keep a scrambled (hashed) card identifier from our payment processor. It can&apos;t be turned back into a card number, isn&apos;t linked to your name, and stays after you delete your account.</li>
         <li><strong>Communications:</strong> messages you send to support or feedback you share.</li>
       </ul>
       <h3>Information created when you use the Services</h3>
       <ul>
         <li><strong>Call audio (only if live answers are on):</strong> processed in real time to create a transcript. Raw audio is not stored by default.</li>
-        <li><strong>Transcripts, summaries and suggested answers:</strong> stored only if you choose to save them, for the retention period you set.</li>
-        <li><strong>Usage and device data:</strong> app version, operating system, feature usage, crash reports and approximate location from IP address.</li>
+        <li><strong>Transcripts, summaries and suggested answers:</strong> saved on your computer. We keep a copy only if you turn on &ldquo;Show my notes on the web&rdquo; in the app. That copies your speaker notes, meeting summaries and follow-up drafts (never transcripts) to your dashboard until you turn it off or delete them.</li>
+        <li><strong>Usage and device data:</strong> the length of each session and how many answers you used, how you found our website, app version, operating system, feature usage, crash reports and approximate location from IP address.</li>
       </ul>
       <h3>Information from cookies</h3>
       <p>

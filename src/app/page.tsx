@@ -10,19 +10,19 @@ import { faqs, site } from "@/lib/site";
 const features = [
   {
     title: "Hidden from screen share",
-    body: "Share a window or your entire screen. The overlay is excluded from capture, so your audience never sees your notes.",
+    body: "Share a window or your entire screen. The overlay asks your computer to leave it out of the capture, so your notes stay with you.",
   },
   {
     title: "Answers from your own docs",
     body: "Add pricing sheets, specs, security FAQs and playbooks. When a question comes up, InvisiCue shows the answer and its source.",
   },
   {
-    title: "Notes that follow your slides",
-    body: "Speaker notes and talking points move with your deck in PowerPoint, Keynote and Google Slides.",
+    title: "Your notes at a glance",
+    body: "Type your talking points or import a PDF or Word file, and keep them on screen beside your call.",
   },
   {
-    title: "Missed-point nudges",
-    body: "Plan the points you must cover. If the call moves on without one, you get a quiet reminder.",
+    title: "Keyboard control",
+    body: "Show, hide, move and ask with shortcuts, without clicking away from your demo.",
   },
   {
     title: "Summary and follow-up",
@@ -35,7 +35,7 @@ const features = [
 ];
 
 const steps = [
-  { n: "1", title: "Add your notes and docs", body: "Import speaker notes from your deck and upload the documents you get asked about most." },
+  { n: "1", title: "Add your notes and docs", body: "Add your talking points and upload the documents you get asked about most." },
   { n: "2", title: "Share your screen as usual", body: "Start your Zoom, Teams or Meet call. The InvisiCue panel appears on your screen only." },
   { n: "3", title: "Get cues and answers live", body: "See your next point, get answers to tough questions, and leave with a summary and follow-up." },
 ];
@@ -97,7 +97,7 @@ export default function Home() {
             rel="noopener"
             className="group inline-flex items-center gap-3 rounded-full bg-white py-2 pl-2 pr-5 text-base font-semibold text-ink shadow-sm ring-1 ring-black/10 transition hover:shadow-md hover:ring-[#FF6154]/40 md:text-lg"
           >
-            <span className="rounded-full bg-[#FF6154] px-3 py-1 text-sm font-bold text-white md:text-base">Dec 22</span>
+            <span className="rounded-full bg-[#FF6154] px-3 py-1 text-sm font-bold text-white md:text-base">Dec 28</span>
             Launching on Product Hunt
             <span className="text-[#FF6154] transition group-hover:translate-x-0.5" aria-hidden>
               →
@@ -175,18 +175,17 @@ export default function Home() {
         <div className="grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
           <Image
             src="/images/summary-and-follow-up.webp"
-            alt="InvisiCue talking-point checklist with a missed-point nudge, and an after-call summary with action items and a follow-up email draft"
-            width={2540}
-            height={1520}
+            alt="InvisiCue after-call summary with action items and a follow-up email draft"
+            width={1195}
+            height={670}
             sizes="(min-width: 768px) 640px, 100vw"
             className="rounded-2xl shadow-2xl shadow-cue/15 ring-1 ring-black/5 md:order-first"
           />
           <div>
             <p className="text-sm font-semibold uppercase tracking-wider text-cue">After the call</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight">Never miss a point. Follow up in one click.</h2>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight">Leave the call with the follow-up drafted.</h2>
             <p className="mt-4 leading-7 text-slate">
-              Plan the points you need to cover and InvisiCue nudges you if one gets skipped. When the call ends you get a
-              summary, action items with owners and a follow-up email draft.
+              When the call ends you get a summary, action items with owners and a follow-up email draft.
             </p>
           </div>
         </div>
@@ -297,7 +296,7 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="text-center text-3xl font-bold tracking-tight md:text-4xl">Simple pricing</h2>
           <p className="mx-auto mt-4 max-w-xl text-center leading-7 text-slate">
-            Start free with private speaker notes. Upgrade when you want live answers from your docs.
+            Every new user gets one free 30-minute session. You save a card first, and we never charge it unless you choose Pro.
           </p>
           <div className="mt-12">
             <Pricing />

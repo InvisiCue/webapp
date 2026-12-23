@@ -12,18 +12,21 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <section className="mx-auto flex max-w-md flex-col px-5 py-20">
-      <h1 className="text-3xl font-bold tracking-tight">Sign in to InvisiCue</h1>
-      <p className="mt-2 text-slate">Use Google or get a one-time sign-in link by email. New here? This creates your free account.</p>
-      <div className="mt-8">
-        {AUTH_CONFIGURED ? (
-          <Suspense>
-            <LoginForm />
-          </Suspense>
-        ) : (
-          <p className="rounded-2xl bg-mist p-5 text-sm text-slate">Accounts open at launch on December 22.</p>
-        )}
-      </div>
+    <section className="mx-auto flex max-w-md flex-col px-5 py-16">
+      {AUTH_CONFIGURED ? (
+        <Suspense>
+          <LoginForm />
+        </Suspense>
+      ) : (
+        <>
+          <h1 className="text-3xl font-bold tracking-tight">Sign in to InvisiCue</h1>
+          <p className="mt-6 rounded-2xl bg-mist p-5 text-sm leading-6 text-slate">
+            {process.env.NODE_ENV === "development"
+              ? "Supabase isn't connected yet. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to webapp/.env.local, then restart npm run dev."
+              : "Accounts open at launch on December 28."}
+          </p>
+        </>
+      )}
     </section>
   );
 }

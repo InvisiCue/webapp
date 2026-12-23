@@ -7,7 +7,7 @@ export const site = {
     "InvisiCue is a private presenter overlay. Share your screen in Zoom, Teams or Google Meet and only you see your speaker notes, talking points and instant answers from your own docs.",
   shortDescription:
     "Private speaker notes and AI answers from your own docs, visible only to you while you share your screen.",
-  launchDate: "2026-12-22",
+  launchDate: "2026-12-28",
   productHuntUrl: "https://www.producthunt.com/posts/invisicue",
   xHandle: "getinvisicue",
   xUrl: "https://x.com/getinvisicue",
@@ -20,7 +20,7 @@ export const site = {
     security: "security@invisicue.com",
   },
   founder: { name: "Raghav Dhingra", role: "Founder" },
-  legalUpdated: "December 13, 2026",
+  legalUpdated: "December 23, 2026",
 } as const;
 
 /** InvisiCue Early Access Google Form (owned by raghav.dhingra15@gmail.com). */
@@ -65,7 +65,7 @@ export const footerNav = {
 export const faqs = [
   {
     q: "Can my audience see InvisiCue when I share my whole screen?",
-    a: "No. InvisiCue marks its overlay window as excluded from screen capture using built-in operating-system protection (window display affinity on Windows, window sharing settings on macOS), so supported meeting apps leave it out of what they share. Before a call, the built-in share check shows you exactly what your audience will see.",
+    a: "InvisiCue asks Windows and macOS to leave its overlay out of screen captures. On Windows, meeting apps respect this. On macOS 15 and later, some apps use a newer capture method that can still include it, so run a quick test call with your meeting app first, or share a single window. The built-in share check gives you a preview before you go live.",
   },
   {
     q: "Which meeting apps does it work with?",
@@ -92,7 +92,11 @@ export const faqs = [
     a: "InvisiCue is planned for macOS 13 or later (Apple silicon and Intel) and Windows 10 (version 2004) or later and Windows 11. Join the waitlist to get early access.",
   },
   {
+    q: "Why do you ask for a card for the free session?",
+    a: "It keeps the free session to one per person. Stripe saves the card and nothing is charged. When your 30 minutes end, InvisiCue stops and asks if you want Pro. If you do nothing, you pay nothing.",
+  },
+  {
     q: "How much does it cost?",
-    a: "The Free plan includes the private overlay, speaker notes and 10 AI answers a month. Pro is $19 a month ($15 a month billed yearly) and adds live listening, 1,000 AI answers, answers from your docs, summaries and follow-up emails. Teams and enterprises can contact us for custom pricing.",
+    a: "New users get one free 30-minute session with every feature. After that, Pro is $19 a month ($15 a month billed yearly) with live listening, 1,000 AI answers a month, answers from your docs, summaries and follow-up emails. Teams and enterprises can contact us for custom pricing.",
   },
 ];

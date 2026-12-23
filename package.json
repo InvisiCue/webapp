@@ -8,8 +8,10 @@
     "start": "next start",
     "lint": "eslint",
     "check:env": "node scripts/check-env.mjs",
+    "go-live": "bash scripts/go-live.sh",
     "setup:stripe": "node scripts/setup-stripe.mjs",
-    "test": "node --conditions=react-server --test tests/*.test.mjs"
+    "test": "node --conditions=react-server --test tests/*.test.mjs",
+    "test:smoke": "node tests/run-smoke.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

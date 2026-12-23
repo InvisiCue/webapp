@@ -18,6 +18,7 @@ export default function CookiePolicy() {
       <h2>Cookies we use</h2>
       <ul>
         <li><strong>Strictly necessary:</strong> keep you signed in, remember your choices and protect forms from abuse. These can&apos;t be turned off.</li>
+        <li><strong>How you found us:</strong> the name of the site that linked you here, kept in your browser until you close the tab and saved only if you create an account.</li>
         <li><strong>Analytics (optional):</strong> privacy-friendly, aggregated statistics about page visits. We only set these where allowed or with your consent.</li>
       </ul>
       <p>We don&apos;t use advertising or cross-site tracking cookies.</p>

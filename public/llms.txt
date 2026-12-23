@@ -1,17 +1,18 @@
 # InvisiCue
 
-> InvisiCue is a private presenter overlay for macOS and Windows. When you share your screen in Zoom, Microsoft Teams or Google Meet, it shows your speaker notes, talking points and AI answers from your own documents in a panel that is excluded from screen capture, so only you can see it.
+> InvisiCue is a private presenter overlay for macOS and Windows. When you share your screen in Zoom, Microsoft Teams or Google Meet, it shows your speaker notes, talking points and AI answers from your own documents in a panel that is kept out of screen capture. On macOS 15 and later some apps can still capture it, so a test call is advised.
 
-InvisiCue is built for sales, engineering and internal meetings. It has no stealth mode, offers an optional disclosure message, does not store audio by default, and prohibits use in job interviews and exams. It launches on Product Hunt on December 22, 2026 and is currently in pre-launch with a waitlist.
+InvisiCue is built for sales, engineering and internal meetings. It has no stealth mode, offers an optional disclosure message, does not store audio by default, and prohibits use in job interviews and exams. It launches on Product Hunt on December 28, 2026 and is currently in pre-launch with a waitlist.
 
 ## Product
 - [Home](https://invisicue.com/): features, how it works, use cases, comparison, pricing and FAQ
-- [Pricing](https://invisicue.com/pricing): Free (10 AI answers/month), Pro ($19/month or $15/month billed yearly), Team & Enterprise (contact us)
+- [Pricing](https://invisicue.com/pricing): one free 30-minute session (card needed, no automatic charge), Pro ($19/month or $15/month billed yearly), Team & Enterprise (contact us)
 - [Download](https://invisicue.com/download): macOS 13+ and Windows 10/11 system requirements and setup
 - [Security & privacy](https://invisicue.com/security)
 
 ## Blog
 - [How to keep your speaker notes private when you share your whole screen](https://invisicue.com/blog/hide-speaker-notes-when-sharing-screen)
+- [InvisiCue vs Cluely: which one fits sales calls and demos?](https://invisicue.com/blog/invisicue-vs-cluely)
 - [How to answer tough questions on sales calls without losing the room](https://invisicue.com/blog/answer-tough-questions-on-sales-calls)
 - [Why InvisiCue has no stealth mode](https://invisicue.com/blog/why-invisicue-has-no-stealth-mode)
 

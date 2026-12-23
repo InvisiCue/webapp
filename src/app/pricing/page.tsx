@@ -6,7 +6,7 @@ import { Faq } from "@/components/Faq";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "InvisiCue pricing: Free private speaker notes with 10 AI answers a month, Pro at $19/month ($15/month billed yearly) for live listening and AI answers from your docs, and custom Team & Enterprise plans.",
+    "InvisiCue pricing: a free 30-minute session with every feature, then Pro at $19/month or $15/month billed yearly. Custom Team & Enterprise plans.",
   alternates: { canonical: "/pricing" },
 };
 
@@ -15,8 +15,8 @@ export default function PricingPage() {
     <>
       <PageHeader
         eyebrow="Pricing"
-        title="Start free. Upgrade for live answers."
-        intro="Launch pricing in US dollars. Taxes may apply. Cancel anytime from your account."
+        title="Try it on one real call, free."
+        intro="Save a card, get 30 minutes with every feature, and pay only if you choose Pro. Prices in US dollars. Taxes may apply. Cancel anytime from your account."
       />
       <section className="mx-auto max-w-6xl px-5 py-14">
         <Pricing />

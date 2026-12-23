@@ -7,7 +7,8 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://invisicue.
 export const AUTH_CONFIGURED = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
 
 export const DOWNLOADS = {
-  mac: process.env.NEXT_PUBLIC_DOWNLOAD_MAC || "",
+  mac: process.env.NEXT_PUBLIC_DOWNLOAD_MAC || "", // Apple silicon
+  macIntel: process.env.NEXT_PUBLIC_DOWNLOAD_MAC_INTEL || "",
   windows: process.env.NEXT_PUBLIC_DOWNLOAD_WINDOWS || "",
   linux: process.env.NEXT_PUBLIC_DOWNLOAD_LINUX || "",
 };

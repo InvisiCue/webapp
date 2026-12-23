@@ -1,4 +1,4 @@
-import { posts } from "@/lib/posts";
+import { publishedPosts } from "@/lib/blog";
 import { site } from "@/lib/site";
 
 
@@ -6,9 +6,8 @@ function esc(s: string) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-export function GET() {
-  const items = [...posts]
-    .sort((a, b) => b.date.localeCompare(a.date))
+export async function GET() {
+  const items = (await publishedPosts())
     .map(
       (p) => `<item><title>${esc(p.title)}</title><link>${site.url}/blog/${p.slug}</link><guid>${site.url}/blog/${p.slug}</guid><pubDate>${new Date(p.date + "T00:00:00Z").toUTCString()}</pubDate><description>${esc(p.description)}</description></item>`,
     )

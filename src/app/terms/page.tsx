@@ -65,7 +65,12 @@ export default function Terms() {
         <li>Prices exclude taxes, which you are responsible for where applicable.</li>
       </ul>
 
-      <h2>7. Free plan and early access</h2>
+      <h2>7. Free session and early access</h2>
+      <p>
+        New users can start one free 30-minute session. We ask for a payment card first, limited to one free session per
+        card. The 30 minutes run continuously from the moment you start them in the app. We don&apos;t charge the card when
+        the session ends, and it doesn&apos;t turn into a paid plan unless you choose one.
+      </p>
       <p>
         Free and early-access features are provided as they are and may change, be limited or end. We&apos;ll try to give
         notice of significant changes.

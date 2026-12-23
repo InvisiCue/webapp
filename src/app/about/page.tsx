@@ -32,7 +32,7 @@ export default function AboutPage() {
         <h2>Who we are</h2>
         <p>
           InvisiCue is an independent, bootstrapped company founded by {site.founder.name}. We&apos;re launching on
-          Product Hunt on December 22, 2026.
+          Product Hunt on December 28, 2026.
         </p>
         <h2>Get in touch</h2>
         <p>

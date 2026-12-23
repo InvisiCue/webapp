@@ -1,6 +1,6 @@
 import "server-only";
 
-export type AssistMode = "ask" | "suggest" | "summary" | "followup";
+export type AssistMode = "ask" | "suggest" | "summary" | "followup" | "screen";
 
 export type AssistInput = {
   mode: AssistMode;
@@ -9,6 +9,8 @@ export type AssistInput = {
   notes?: string;
   docs?: { name: string; text: string }[];
   meetingContext?: string;
+  /** A screenshot of the user's screen, for "screen" mode. Base64 with no data: prefix. */
+  image?: { data: string; mime: string };
 };
 
 const SYSTEM = `You are InvisiCue, a private assistant that helps a professional during a live business meeting (sales calls, demos, engineering reviews, internal meetings). Only the user sees your output, in a small overlay, while they are talking.
@@ -30,6 +32,10 @@ Then up to 4 bullets of supporting facts with sources. If nothing needs answerin
   summary: `Task: Summarize the meeting from the TRANSCRIPT.
 Output Markdown with these sections:
 **Summary** (3-5 bullets), **Decisions**, **Action items** (owner — task — due date if mentioned), **Open questions**. Omit empty sections.`,
+  screen: `Task: The user has shared a SCREENSHOT of what is on their screen right now: it may hold a question in a chat, an email, an error message, a form, a slide or a spreadsheet. Read the screenshot and help immediately.
+- If the user also typed a QUESTION, answer that about the screenshot.
+- Otherwise find what most needs a response (usually the latest question or message) and answer it.
+Lead with the answer in bold, then up to 4 bullets. Only describe what is actually visible; if the important part is unclear or cut off, say so and name what you'd need.`,
   followup: `Task: Write a concise follow-up email from the user to the other participants based on the TRANSCRIPT and NOTES.
 Output: a subject line ("Subject: ..."), then the email body: thank them, recap key points and decisions, list next steps with owners, offer to answer questions. Under 180 words. Do not invent commitments.`,
 };
@@ -52,6 +58,7 @@ export function buildPrompt(input: AssistInput) {
           .join("\n\n"),
     );
   }
+  if (input.image) parts.push("SCREENSHOT: attached as an image. Treat it as the user's current screen.");
   const transcriptMax = input.mode === "summary" || input.mode === "followup" ? 60_000 : 12_000;
   if (input.transcript) parts.push(`TRANSCRIPT (most recent last):\n${clip(input.transcript, transcriptMax)}`);
   if (input.question) parts.push(`QUESTION:\n${input.question.slice(0, 2000)}`);
@@ -62,11 +69,11 @@ export function buildPrompt(input: AssistInput) {
 export async function streamAssist(input: AssistInput): Promise<ReadableStream<Uint8Array>> {
   const provider = process.env.AI_PROVIDER === "anthropic" ? "anthropic" : "gemini";
   const prompt = buildPrompt(input);
-  const maxTokens = input.mode === "summary" || input.mode === "followup" ? 1200 : 600;
-  return provider === "anthropic" ? anthropicStream(prompt, maxTokens) : geminiStream(prompt, maxTokens);
+  const maxTokens = input.mode === "summary" || input.mode === "followup" ? 1200 : 700;
+  return provider === "anthropic" ? anthropicStream(prompt, maxTokens, input.image) : geminiStream(prompt, maxTokens, input.image);
 }
 
-async function geminiStream(prompt: string, maxTokens: number) {
+async function geminiStream(prompt: string, maxTokens: number, image?: AssistInput["image"]) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error("AI is not configured");
   const model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
@@ -79,7 +86,7 @@ async function geminiStream(prompt: string, maxTokens: number) {
       headers: { "content-type": "application/json", "x-goog-api-key": key },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM }] },
-        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        contents: [{ role: "user", parts: [{ text: prompt }, ...(image ? [{ inlineData: { mimeType: image.mime, data: image.data } }] : [])] }],
         generationConfig,
       }),
     },
@@ -91,7 +98,7 @@ async function geminiStream(prompt: string, maxTokens: number) {
   });
 }
 
-async function anthropicStream(prompt: string, maxTokens: number) {
+async function anthropicStream(prompt: string, maxTokens: number, image?: AssistInput["image"]) {
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) throw new Error("AI is not configured");
   const res = await fetch("https://api.anthropic.com/v1/messages", {
@@ -103,7 +110,17 @@ async function anthropicStream(prompt: string, maxTokens: number) {
       temperature: 0.3,
       system: SYSTEM,
       stream: true,
-      messages: [{ role: "user", content: prompt }],
+      messages: [
+        {
+          role: "user",
+          content: image
+            ? [
+                { type: "image", source: { type: "base64", media_type: image.mime, data: image.data } },
+                { type: "text", text: prompt },
+              ]
+            : prompt,
+        },
+      ],
     }),
   });
   if (!res.ok || !res.body) throw new Error(`AI provider error ${res.status}`);

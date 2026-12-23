@@ -16,6 +16,18 @@ create table if not exists public.profiles (
   updated_at timestamptz not null default now()
 );
 
+-- Free 30-minute session. A card is saved first; the clock starts when the user presses Start in the app.
+alter table public.profiles add column if not exists trial_card_at timestamptz;
+alter table public.profiles add column if not exists trial_card_reused boolean not null default false;
+alter table public.profiles add column if not exists trial_started_at timestamptz;
+alter table public.profiles add column if not exists trial_ends_at timestamptz;
+
+-- One free session per card. Holds only a hash of Stripe's card fingerprint, and outlives account deletion on purpose.
+create table if not exists public.trial_cards (
+  card_hash text primary key,
+  created_at timestamptz not null default now()
+);
+
 -- 2. Desktop sign-in: one-time codes (PKCE) and long-lived device tokens. Only hashes are stored.
 create table if not exists public.desktop_auth_codes (
   code_hash text primary key,
@@ -62,6 +74,7 @@ alter table public.desktop_auth_codes enable row level security;
 alter table public.device_tokens enable row level security;
 alter table public.usage enable row level security;
 alter table public.stripe_events enable row level security;
+alter table public.trial_cards enable row level security;
 
 drop policy if exists "read own profile" on public.profiles;
 create policy "read own profile" on public.profiles for select to authenticated using ((select auth.uid()) = id);
@@ -128,12 +141,57 @@ as $$
   on conflict (user_id, period) do update set listen_seconds = public.usage.listen_seconds + greatest(excluded.listen_seconds, 0);
 $$;
 
+-- Records the saved card and unlocks the free session, once per card. Returns true when unlocked.
+create or replace function public.grant_trial(p_user uuid, p_card_hash text)
+returns boolean
+language plpgsql
+set search_path = ''
+as $$
+declare
+  fresh integer;
+begin
+  -- Webhooks can arrive twice: a user who already has a session keeps it.
+  if exists (select 1 from public.profiles where id = p_user and trial_card_at is not null) then
+    return true;
+  end if;
+  insert into public.trial_cards (card_hash) values (p_card_hash) on conflict do nothing;
+  get diagnostics fresh = row_count;
+  if fresh = 0 then
+    update public.profiles set trial_card_reused = true, updated_at = now() where id = p_user;
+    return false;
+  end if;
+  update public.profiles set trial_card_at = now(), trial_card_reused = false, updated_at = now() where id = p_user;
+  return true;
+end;
+$$;
+
+-- Starts the clock. Works once per user; later calls return the original end time.
+create or replace function public.start_trial(p_user uuid, p_minutes integer)
+returns timestamptz
+language plpgsql
+set search_path = ''
+as $$
+declare
+  v timestamptz;
+begin
+  update public.profiles
+    set trial_started_at = now(), trial_ends_at = now() + make_interval(mins => p_minutes), updated_at = now()
+    where id = p_user and trial_card_at is not null and trial_started_at is null;
+  select trial_ends_at into v from public.profiles where id = p_user;
+  return v; -- null when no card is saved
+end;
+$$;
+
 -- Never let browsers call these through the public API.
 revoke all on function public.consume_ai_answer(uuid, text, integer) from public, anon, authenticated;
 revoke all on function public.consume_stt_session(uuid, text, integer, integer) from public, anon, authenticated;
 revoke all on function public.add_listen_seconds(uuid, text, integer) from public, anon, authenticated;
+revoke all on function public.grant_trial(uuid, text) from public, anon, authenticated;
+revoke all on function public.start_trial(uuid, integer) from public, anon, authenticated;
 revoke all on function public.handle_new_user() from public, anon, authenticated;
 -- Only the server (service role) may call the usage functions.
 grant execute on function public.consume_ai_answer(uuid, text, integer) to service_role;
 grant execute on function public.consume_stt_session(uuid, text, integer, integer) to service_role;
 grant execute on function public.add_listen_seconds(uuid, text, integer) to service_role;
+grant execute on function public.grant_trial(uuid, text) to service_role;
+grant execute on function public.start_trial(uuid, integer) to service_role;

@@ -1,42 +1,34 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
-import { WaitlistForm } from "@/components/WaitlistForm";
+import { DownloadPicker } from "@/components/DownloadPicker";
 import { DOWNLOADS, IS_LIVE } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Download InvisiCue for Mac and Windows",
   description:
-    "Download InvisiCue, the private presenter overlay for macOS and Windows. Early access opens with our Product Hunt launch on December 22, 2026. Join the waitlist.",
+    "Download InvisiCue, the private presenter overlay for macOS and Windows. Early access opens with our Product Hunt launch on December 28, 2026. Join the waitlist.",
   alternates: { canonical: "/download" },
 };
 
 const platforms = [
   {
     os: "macOS",
-    key: "mac" as const,
     status: "Early access",
-    req: ["macOS 13 Ventura or later", "Apple silicon (M1 or newer) or Intel", "8 GB RAM recommended", "Microphone and system audio permission for live answers (system audio needs macOS 14.2+)"],
+    req: ["macOS 13 Ventura or later", "Apple silicon (M1 or newer) or Intel", "On macOS 15 and later, some meeting apps can still capture the overlay. Test yours first", "8 GB RAM recommended", "Microphone and system audio permission for live answers (system audio needs macOS 14.2+)"],
   },
   {
     os: "Windows",
-    key: "windows" as const,
     status: "Early access",
     req: ["Windows 10 version 2004 or later, or Windows 11", "64-bit (x64 or ARM64)", "8 GB RAM recommended", "Microphone access for live answers"],
-  },
-  {
-    os: "Linux",
-    key: "linux" as const,
-    status: "Beta",
-    req: ["Ubuntu 22.04+ or similar (AppImage, .deb)", "64-bit (x64)", "Linux can't hide windows from screen share: share a single window instead", "Microphone access for live answers"],
   },
 ];
 
 const setup = [
   { t: "Install and sign in", d: "Download the installer, open it and sign in with your work email." },
   { t: "Allow permissions", d: "Grant microphone (and on macOS, system audio) access if you want live answers. Notes-only mode needs no permissions." },
-  { t: "Run the share check", d: "Open the share check to confirm the overlay is hidden from your meeting app before your first call." },
-  { t: "Add your docs", d: "Import speaker notes from your deck and upload the files you get asked about most." },
+  { t: "Run the share check", d: "Open the share check and make a quick test call to confirm the overlay stays hidden in your meeting app." },
+  { t: "Add your docs", d: "Add your talking points and upload the files you get asked about most." },
 ];
 
 export default function DownloadPage() {
@@ -45,14 +37,18 @@ export default function DownloadPage() {
       <PageHeader
         eyebrow="Download"
         title="InvisiCue for Mac and Windows"
-        intro="Early access opens with our Product Hunt launch on December 22, 2026. Join the waitlist and we'll email your download link."
+        intro={
+          IS_LIVE && (DOWNLOADS.mac || DOWNLOADS.windows)
+            ? "We picked the version for your computer. Your first 30 minutes are free."
+            : "Early access opens with our Product Hunt launch on December 28, 2026. Join the waitlist and we'll email your download link."
+        }
       />
       <section className="mx-auto max-w-5xl px-5 py-14">
         <div className="flex justify-center">
-          <WaitlistForm source="download" />
+          <DownloadPicker center />
         </div>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
           {platforms.map((p) => (
             <article key={p.os} className="rounded-3xl p-7 ring-1 ring-black/10">
               <div className="flex items-center justify-between">
@@ -65,18 +61,6 @@ export default function DownloadPage() {
                   <li key={r} className="flex gap-2.5"><span className="text-cue" aria-hidden>•</span>{r}</li>
                 ))}
               </ul>
-              {IS_LIVE && DOWNLOADS[p.key] ? (
-                <a
-                  href={DOWNLOADS[p.key]}
-                  className="mt-7 block w-full rounded-full bg-cue px-5 py-3 text-center text-sm font-semibold text-white hover:bg-cue-dark"
-                >
-                  Download for {p.os}
-                </a>
-              ) : (
-                <button disabled className="mt-7 w-full cursor-not-allowed rounded-full bg-mist px-5 py-3 text-sm font-semibold text-grey">
-                  Download available Dec 22
-                </button>
-              )}
             </article>
           ))}
         </div>
