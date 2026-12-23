@@ -14,6 +14,19 @@ const checks = [
   ["ASSEMBLYAI_API_KEY", /^[a-f0-9]{32}$/i, "assemblyai.com → Dashboard → API key (only needed for Listen)"],
 ];
 
+/** Turns a refused database request into the actual reason. */
+async function whyNot(res, url) {
+  if (res.ok) return "";
+  const project = new URL(url).hostname.split(".")[0];
+  const e = await res.json().catch(() => ({}));
+  const code = `${res.status}${e.code ? ` ${e.code}` : ""}`;
+  if (res.status === 404 || e.code === "PGRST205" || e.code === "42P01" || e.code === "42703")
+    return `not found in project ${project} (${code}). Run: cat supabase/migrations/*.sql | pbcopy  then paste and Run at https://supabase.com/dashboard/project/${project}/sql/new`;
+  if (e.code === "42501") return `the tables exist, but access is blocked (${code}). Paste and Run the SQL again: it now includes the permission`;
+  if (res.status === 401 || res.status === 403) return `the SUPABASE_SERVICE_ROLE_KEY was refused (${code}). Copy the secret key again from project ${project}`;
+  return `Supabase answered ${code}: ${String(e.message ?? "").slice(0, 120)}`;
+}
+
 /** With the keys in place, asks Supabase itself what is switched on. Prints no secrets. */
 async function checkSupabase() {
   const url = env.NEXT_PUBLIC_SUPABASE_URL;
@@ -29,9 +42,9 @@ async function checkSupabase() {
     const key = env.SUPABASE_SERVICE_ROLE_KEY;
     const headers = key.startsWith("eyJ") ? { apikey: key, authorization: `Bearer ${key}` } : { apikey: key };
     const db = await fetch(`${url}/rest/v1/profiles?select=trial_card_at&limit=1`, { headers });
-    line(db.ok, "Database is set up", "paste supabase/migrations/0001_init.sql into Supabase → SQL Editor → Run");
+    line(db.ok, "Database is set up", await whyNot(db, url));
     const dash = await fetch(`${url}/rest/v1/usage_daily?select=day&limit=1`, { headers });
-    line(dash.ok, "Dashboards are set up", "paste supabase/migrations/0002_dashboard.sql into Supabase → SQL Editor → Run");
+    line(dash.ok, "Dashboards are set up", await whyNot(dash, url));
     line(Boolean(env.ADMIN_EMAILS), "Your /admin page", "set ADMIN_EMAILS=your email in .env.local");
   } catch {
     line(false, "Can reach Supabase", "check the Project URL and your internet connection");

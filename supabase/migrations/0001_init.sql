@@ -98,6 +98,11 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
 
+-- People who signed up before this file was run get their profile now.
+insert into public.profiles (id, email, created_at)
+select id, email, coalesce(created_at, now()) from auth.users
+on conflict (id) do nothing;
+
 -- Atomic usage helpers (called only by the server with the service role).
 create or replace function public.consume_ai_answer(p_user uuid, p_period text, p_limit integer)
 returns integer

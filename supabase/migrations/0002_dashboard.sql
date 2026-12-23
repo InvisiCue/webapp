@@ -110,3 +110,15 @@ revoke all on function public.admin_stats() from public, anon, authenticated;
 grant execute on function public.count_usage(uuid, text, integer) to service_role;
 grant execute on function public.replace_web_notes(uuid, uuid, jsonb) to service_role;
 grant execute on function public.admin_stats() to service_role;
+
+-- Let the website's server use the tables. Older Supabase projects do this by themselves, newer ones may not.
+-- Browsers (anon, authenticated) get nothing here.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on
+  public.profiles, public.trial_cards, public.desktop_auth_codes, public.device_tokens, public.usage,
+  public.stripe_events, public.usage_daily, public.sessions, public.web_notes
+  to service_role;
+grant execute on function public.consume_ai_answer(uuid, text, integer) to service_role;
+
+-- Tell the API about the new tables right away.
+notify pgrst, 'reload schema';
